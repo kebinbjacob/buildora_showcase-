@@ -11,7 +11,7 @@ import './globals.css';
 const googleSans = Google_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], display: 'swap' });
 
 export const metadata: Metadata = {
-  title: { default: 'Buildora: construction ERP', template: '%s · Buildora' },
+  title: { default: 'Buildora by Appmatix Solutions: construction ERP', template: '%s · Buildora' },
   description:
     'Buildora runs a construction company in one system: BOQ and budgets, cost control, subcontracts, client billing, purchase, people and payroll. Built for Indian contractors, in ₹ with GST.',
 };
@@ -35,6 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <b><img src="/logo-mark.png" alt="" width={22} height={30} /></b>Buildora
               </Link>
               <p>Construction ERP for Indian contractors. Plan · Manage · Deliver.</p>
+              <p>Buildora by Appmatix Solutions</p>
             </div>
             <nav aria-label="Footer">
               {[{ href: '/', label: 'Home' }, ...navPages].map((p) => (

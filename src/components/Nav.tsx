@@ -31,7 +31,11 @@ export default function Nav() {
     <>
       <nav className={`nav ${solid || pathname !== '/' ? 'solid' : ''}`}>
         <Link className="logo" href="/">
-          <b><img src="/logo-mark.png" alt="" width={22} height={30} /></b>Buildora
+          <b><img src="/logo-mark.png" alt="" width={22} height={30} /></b>
+          <span className="logo-text">
+            Buildora
+            <small>By Appmatix Solutions</small>
+          </span>
         </Link>
         <div className="links">
           {[{ href: '/', label: 'Home' }, ...navPages].map((p) => {

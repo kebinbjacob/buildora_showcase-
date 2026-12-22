@@ -265,6 +265,20 @@ main,
   height: 26px;
 }
 
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-text small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--or);
+  letter-spacing: 0.02em;
+  margin-top: 2px;
+}
+
 .nav .links {
   display: flex;
   gap: 4px;
