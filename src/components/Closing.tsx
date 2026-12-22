@@ -18,7 +18,7 @@ export default function Closing({ next }: { next?: { href: string; label: string
         </Reveal>
         <Reveal delay={0.2}>
           <div className="cta-row">
-            <a className="btn" href="#contact">
+            <a className="btn" href="https://wa.me/971588355652" target="_blank" rel="noopener noreferrer">
               Message us for a demo
             </a>
             {next && (
