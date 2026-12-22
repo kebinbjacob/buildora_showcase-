@@ -1,0 +1,149 @@
+/* Hero = the Buildora sign-in screen: same photo, same 3D scene, same frosted card on the right.
+   Background layers and card geometry are copied from src/app/login/login.module.css. */
+
+.hero {
+  --ink: #1b2333;
+  --ink-soft: #5b6472;
+  --orange: #f97316;
+
+  /* position comes from .stack (sticky) */
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  /* The login shows a stock photo while the scene loads; the site shows only the scene's own sunset sky. */
+  background: linear-gradient(180deg, #8fb0d6 0%, #b9cbe0 40%, #e7d3bd 72%, #e9b98a 100%);
+}
+
+/* Three.js scene: fades in over the photo once its first frame is drawn. */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.sceneReady {
+  opacity: 1;
+}
+
+.card {
+  position: absolute;
+  right: 4.1vw;
+  top: 51.6%;
+  transform: translateY(-50%);
+  width: clamp(400px, 30.2vw, 560px);
+  padding: clamp(36px, 3.4vw, 58px) clamp(32px, 3.2vw, 55px) clamp(32px, 2.6vw, 42px);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: 0 30px 60px -24px rgba(15, 23, 42, 0.38), 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #c2560c;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(32px, 2.6vw, 46px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.accent {
+  color: var(--orange);
+}
+
+.lede {
+  margin: 16px 0 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.ctas :global(.ghost) {
+  color: var(--ink);
+  border-color: rgba(27, 35, 51, 0.25);
+}
+
+.facts {
+  display: flex;
+  gap: 28px;
+  margin: 28px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(27, 35, 51, 0.1);
+}
+
+.facts dt {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.loading {
+  position: absolute;
+  left: 5.7vw;
+  bottom: 32px;
+  margin: 0;
+  font-size: 14px;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Phones: the photo, then the card below the fold of the picture (the login does the same switch at 860px). */
+@media (max-width: 860px) {
+  .hero {
+    height: auto;
+    min-height: 0;
+    padding: 46vh 16px 40px;
+  }
+
+  /* The login shows a stock photo here; the site uses a still from the Blender render of the same model. */
+  .photo {
+    bottom: auto;
+    height: 62vh;
+    background: url('/tower-portrait.webp') center 30% / cover no-repeat, #c9d3dc;
+  }
+
+  .card {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: auto;
+    padding: 30px 24px;
+  }
+
+  .facts {
+    gap: 20px;
+  }
+}
