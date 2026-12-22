@@ -35,7 +35,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <b><img src="/logo-mark.png" alt="" width={22} height={30} /></b>Buildora
               </Link>
               <p>Construction ERP for Indian contractors. Plan · Manage · Deliver.</p>
-              <p>Buildora by Appmatix Solutions</p>
+              <p>
+                Buildora by{' '}
+                <a href="https://appmatixsolutions.com" target="_blank" rel="noopener noreferrer">
+                  Appmatix Solutions
+                </a>
+              </p>
             </div>
             <nav aria-label="Footer">
               {[{ href: '/', label: 'Home' }, ...navPages].map((p) => (

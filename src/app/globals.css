@@ -265,18 +265,30 @@ main,
   height: 26px;
 }
 
+.logo-main,
+.logo-name {
+  text-decoration: none;
+  color: inherit;
+}
+
 .logo-text {
   display: flex;
   flex-direction: column;
   line-height: 1.1;
 }
 
-.logo-text small {
+.logo-by {
   font-size: 11px;
   font-weight: 500;
   color: var(--or);
   letter-spacing: 0.02em;
   margin-top: 2px;
+  text-decoration: none;
+}
+
+.logo-by:hover {
+  color: var(--or2);
+  text-decoration: underline;
 }
 
 .nav .links {
@@ -1807,6 +1819,16 @@ main,
 
 .foot p {
   margin-top: 12px;
+}
+
+.foot p a {
+  color: var(--or);
+  text-decoration: none;
+}
+
+.foot p a:hover {
+  color: var(--or2);
+  text-decoration: underline;
 }
 
 .foot nav {
